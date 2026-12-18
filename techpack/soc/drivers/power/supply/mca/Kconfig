@@ -1,0 +1,2 @@
+config XM_POWER_SUPPLY
+	tristate "Xiaomi charger framework interface"

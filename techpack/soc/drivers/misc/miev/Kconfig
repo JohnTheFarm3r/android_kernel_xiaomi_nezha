@@ -1,0 +1,2 @@
+config MIEV
+	tristate "Xiaomi event interface"

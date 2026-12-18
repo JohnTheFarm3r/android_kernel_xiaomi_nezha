@@ -1,0 +1,5 @@
+config MI_SOC
+	tristate "mi soc frame load monitor"
+	depends on MIHW
+	help
+	  The case is used to monitor soc frame load
