@@ -6333,6 +6333,7 @@ int dsi_panel_set_nolp(struct dsi_panel *panel)
  #ifdef MI_DISPLAY_MODIFY
 	switch (mi_get_panel_id(panel->mi_cfg.mi_panel_id)) {
 		case P1_PANEL_PA:
+		case P1_PANEL_PB:
 		case P2_PANEL_PA:
 		case P2_PANEL_PB:
 		case P3_PANEL_PA:
