@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_T2_JTAG
+	tristate "T2 FPGA JTAG over GPIO"
+	depends on OF && GPIOLIB && PROC_FS
+	help
+	  Bit-banged JTAG to the T2 FPGA. /proc/t2_jtag_proc reads its IDCODE
+	  and USERCODE.

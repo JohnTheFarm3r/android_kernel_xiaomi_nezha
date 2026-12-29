@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_POWER
+	tristate "Temperature awareness level for vendor services"
+	depends on SYSFS
+	help
+	  Provides /sys/class/power_debug/temp_aware. The thermal service and
+	  the camera library read the level from there.

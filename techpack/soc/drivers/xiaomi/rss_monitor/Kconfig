@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_RSS_MONITOR
+	tristate "Per-process RSS change reports over generic netlink"
+	depends on TRACEPOINTS && PROC_FS && NET
+	help
+	  Watches the rss_stat tracepoint once enabled through
+	  /proc/rss_monitor/enable and multicasts an RSS_MONITOR netlink event
+	  when a process' resident memory moves by more than a threshold.

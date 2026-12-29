@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_DYNAMIC_READAHEAD
+	tristate "Readahead and fault-around limits under memory pressure"
+	depends on ANDROID_VENDOR_HOOKS && CPUSETS
+	help
+	  Halves readahead and mmap readaround for background tasks while free
+	  memory is below the high watermarks, turns off large folio readahead
+	  on ext4, f2fs and erofs, and turns off fault-around for system uids
+	  and for apps listed in the fault_around parameter.

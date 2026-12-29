@@ -1,0 +1,5 @@
+config MIEV
+	tristate "Xiaomi event interface"
+	help
+	  Collects driver exception events and passes them to userspace
+	  through /dev/miev.

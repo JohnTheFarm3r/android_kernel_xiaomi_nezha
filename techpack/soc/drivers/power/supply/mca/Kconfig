@@ -1,0 +1,299 @@
+config XM_POWER_SUPPLY
+	tristate "Xiaomi charger framework interface"
+
+config MCA_BUCKCHG_JEITA
+	tristate "Xiaomi buck charger JEITA control"
+	depends on XM_POWER_SUPPLY
+	help
+	  Selects the buck charge current and the termination voltage and
+	  current for the battery temperature and voltage from the device
+	  tree tables.
+
+config MCA_BUSINESS_BATTERY_COMP
+	tristate "Xiaomi battery power supply"
+	depends on XM_POWER_SUPPLY
+	help
+	  Registers the "battery" power supply with the fuel gauge strategy
+	  readings and the battery and batt_temp thermal zones.
+
+config MCA_STRATEGY_BUCKCHG
+	tristate "Xiaomi buck charging strategy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Selects the input and charge current and the adapter voltage for
+	  the detected charger type and controls the buck charger.
+
+config MCA_STRATEGY_QUICKCHG
+	tristate "Xiaomi quick charging strategy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Negotiates PPS, PD and QC3 adapters and drives the charge pumps,
+	  regulating the adapter voltage to hold the battery current.
+
+config MCA_STRATEGY_FG_COMP
+	tristate "Xiaomi fuel gauge strategy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Smooths the displayed battery level, handles charge termination,
+	  recharge and the shutdown voltage, and runs battery overvoltage,
+	  internal short and lithium plating checks.
+
+config MCA_SMART_CHARGE
+	tristate "Xiaomi smart charging policy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Applies charge scenes, night charging, battery care, sense and
+	  bypass charging and battery safety levels as float voltage, charge
+	  current and SOC limits to the charging strategies.
+
+config MCA_QUICK_WIRELESS
+	tristate "Xiaomi wireless quick charging strategy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Drives the charge pumps for wireless charging, regulating the
+	  receiver output voltage to hold the battery current.
+
+config MCA_BASIC_WIRELESS
+	tristate "Xiaomi wireless basic charging strategy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Handles wireless receiver detection and transmitter
+	  identification, and sets the receiver output voltage and the
+	  buck charging current limits.
+
+config MCA_WIRELESS_REVCHG
+	tristate "Xiaomi wireless reverse charging strategy"
+	depends on XM_POWER_SUPPLY
+	help
+	  Runs the wireless chip as a transmitter to charge other devices
+	  and the stylus, powered from the reverse boost or the charge pump.
+
+config MCA_CHARGER_THERMAL
+	tristate "Xiaomi mca charging thermal limits"
+	depends on XM_POWER_SUPPLY
+	help
+	  Maps the wired and wireless thermal levels set by userspace or the
+	  battery cooling device to charge and input current votes, and
+	  lowers the charge current when the battery stays hot.
+
+config MCA_QCOM_SYSFS
+	tristate "Xiaomi qcom-battery class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Registers the qcom-battery class with the charger, adapter,
+	  wireless and fuel gauge attributes read and written by the
+	  userspace charging services.
+
+config MCA_QCOM_PANEL
+	tristate "Xiaomi mca panel event forwarding"
+	depends on XM_POWER_SUPPLY
+	help
+	  Forwards the primary panel blank and HBM events to the mca
+	  charging stack, which uses the screen state for charging
+	  limits.
+
+config MCA_PATH_CONTROL
+	tristate "Xiaomi charging path gate control"
+	depends on XM_POWER_SUPPLY
+	help
+	  Applies the charging path gate states described in the device
+	  tree for each combination of active USB, wireless and OTG paths.
+
+config MCA_PD_AUTH
+	tristate "Xiaomi PD adapter authentication"
+	depends on XM_POWER_SUPPLY
+	help
+	  Exposes the USB PD adapter verification state and the vendor
+	  defined message exchange used to authenticate Xiaomi adapters
+	  under typec/strategy_pd_auth.
+
+config MCA_LPD_DETECT
+	tristate "Xiaomi USB port moisture detection"
+	depends on XM_POWER_SUPPLY
+	help
+	  Exposes the liquid detection state of the buck charger under
+	  hw_monitor/lpd and reports when charging has to be limited.
+
+config MCA_CONNECTOR_ANTIBURN
+	tristate "Xiaomi USB connector overheat protection"
+	depends on XM_POWER_SUPPLY
+	help
+	  Watches the USB connector temperature and cuts charging and VBUS
+	  when the connector overheats.
+
+config MCA_BUSINESS_CHARGER_COMP
+	tristate "Xiaomi charger business logic"
+	depends on XM_POWER_SUPPLY
+	help
+	  Registers the usb and wireless power supplies, passes charger
+	  events to the mca charging strategies and reports the charger
+	  type and quick charge icon to userspace.
+
+config MCA_VBAT_OVP_MONITOR
+	tristate "Xiaomi battery over-voltage software protection"
+	depends on XM_POWER_SUPPLY
+	help
+	  Stops charging through the mca charging strategy when the battery
+	  voltage stays above the configured threshold while a charger is
+	  connected.
+
+config MCA_WORKQUEUE
+	tristate "Xiaomi mca shared workqueue"
+	depends on XM_POWER_SUPPLY
+	help
+	  Provides the unbound workqueue the mca charging modules queue
+	  their monitor work on.
+
+config MCA_QCOM_SMEM
+	tristate "Xiaomi zero speed start mode from qcom smem"
+	depends on XM_POWER_SUPPLY
+	help
+	  Reads the battery info entry in qcom shared memory and reports
+	  whether the device booted in zero speed start mode.
+
+config MCA_CHARGE_INTERFACE
+	tristate "Xiaomi charging strategy sysfs control"
+	depends on XM_POWER_SUPPLY
+	help
+	  Exposes input suspend, charge enable, current and power limits
+	  and ship mode of the registered charging strategies under
+	  charger/charge_interface.
+
+config MCA_BMD
+	tristate "Xiaomi battery missing detection"
+	depends on XM_POWER_SUPPLY
+	help
+	  Checks the battery connectors through ADC, GPIO or the fuel gauge
+	  while a charger is present and reports a missing or fake battery
+	  to the mca charging stack.
+
+config MCA_CHARGER_PARTITION
+	tristate "Xiaomi charger partition records"
+	depends on XM_POWER_SUPPLY
+	help
+	  Reads and writes the persistent charging records in the charger
+	  partition of the UFS device, such as the battery emergency serial
+	  number, battery safety limits and battery missing history.
+
+config MCA_VOTER
+	tristate "Xiaomi mca vote arbitration"
+	depends on XM_POWER_SUPPLY
+	help
+	  Elects the charge currents, voltages and enables from the votes
+	  of the mca charging modules, as the lowest or highest value or
+	  as an enable set by any or all clients.
+
+config MCA_EVENT
+	tristate "Xiaomi mca event hub"
+	depends on XM_POWER_SUPPLY
+	help
+	  Passes events between the mca charging modules on one notifier
+	  chain per event type and sends uevents to the userspace charging
+	  services.
+
+config MCA_HWID
+	tristate "Xiaomi mca hardware id"
+	depends on XM_POWER_SUPPLY
+	help
+	  Provides the platform, country and board versions of the hwid
+	  module to the mca charging modules.
+
+config MCA_CHARGE_MIEVENT
+	tristate "Xiaomi charging fault reports"
+	depends on XM_POWER_SUPPLY
+	help
+	  Sends charging fault and status events of the mca charging
+	  modules to the MiSight event service, with a limit per charger
+	  plug in or per interval.
+
+config MCA_PARSE_DTS
+	tristate "Xiaomi mca device tree readers"
+	depends on XM_POWER_SUPPLY
+	help
+	  Reads integer, array and string properties from the device tree
+	  for the mca charging modules, with defaults and logging.
+
+config MCA_PLATFORM_FG_IC_OPS
+	tristate "Xiaomi fuel gauge IC dispatch"
+	depends on XM_POWER_SUPPLY
+	help
+	  Forwards the fuel gauge requests of the mca charging modules to
+	  the registered master and slave fuel gauge IC drivers.
+
+config MCA_STRATEGY_FG_CLASS
+	tristate "Xiaomi fuel gauge strategy interface"
+	depends on XM_POWER_SUPPLY
+	help
+	  Forwards the battery readings of the fuel gauge strategy to the
+	  other mca charging modules.
+
+config MCA_PROTOCOL_CLASS
+	tristate "Xiaomi adapter protocol class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the adapter ops the protocol drivers register per protocol
+	  and forwards adapter queries and voltage requests to them.
+
+config MCA_PROTOCOL_QC_CLASS
+	tristate "Xiaomi QC protocol class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the QC ops of the QC charger driver and exposes the QC
+	  adapter to the adapter protocol class.
+
+config MCA_PLATFORM_BC12_CLASS
+	tristate "Xiaomi BC1.2 detection class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the BC1.2 detection ops and exposes the BC1.2 adapter to
+	  the adapter protocol class.
+
+config MCA_PROTOCOL_PD_CLASS
+	tristate "Xiaomi USB PD protocol class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the PD ops of the USB PD drivers, forwards PD and PPS
+	  queries and voltage requests to them and exposes the PD and PPS
+	  adapters to the adapter protocol class.
+
+config MCA_PLATFORM_BUCKCHG_CLASS
+	tristate "Xiaomi buck charger class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the ops the buck charger ICs register per role and forwards
+	  the charging requests of the strategies to them.
+
+config MCA_PLATFORM_CP_CLASS
+	tristate "Xiaomi charge pump class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the ops the charge pump ICs register per role, forwards the
+	  charging requests to them and exposes their state in sysfs.
+
+config MCA_STRATEGY_CLASS
+	tristate "Xiaomi charging strategy class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the event, status and config callbacks the charging
+	  strategies register per type and calls them for other modules.
+
+config MCA_PLATFORM_LOADSW_CLASS
+	tristate "Xiaomi load switch class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the ops the load switch ICs register per role, forwards the
+	  charging requests to them and exposes their state in sysfs.
+
+config MCA_ADSP_GLINK
+	tristate "Xiaomi mca ADSP glink property access"
+	depends on XM_POWER_SUPPLY && QTI_PMIC_GLINK
+	help
+	  Reads and writes ADSP charger properties over PMIC Glink and
+	  forwards glink state changes and notifications to mca clients.
+
+config MCA_PLATFORM_WIRELESS_CLASS
+	tristate "Xiaomi wireless charging class"
+	depends on XM_POWER_SUPPLY
+	help
+	  Holds the ops the wireless charger ICs register per role, forwards
+	  the charging requests to them and exposes the receiver in sysfs.

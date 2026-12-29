@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config BQ27Z561_FG
+	tristate "TI BQ27Z561 fuel gauge for mca"
+	depends on I2C
+	help
+	  Fuel gauge driver for the TI BQ27Z561 on the mca charging stack.

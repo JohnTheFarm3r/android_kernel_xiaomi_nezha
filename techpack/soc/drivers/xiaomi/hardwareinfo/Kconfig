@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_HARDWARE_INFO
+	tristate "Hardware information buffer for crash dumps"
+	depends on QCOM_MINIDUMP
+	help
+	  Keeps a 4 KB buffer of hardware information in the minidump. Userspace
+	  appends entries through /sys/kernel/hardware_info_to_dump/hardw_info.

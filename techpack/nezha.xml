@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="nezha" fetch="https://github.com/JohnTheFarm3r"/>
+  <remote name="aosp" fetch="https://android.googlesource.com"/>
+
+  <remove-project name="kernel/common"/>
+  <remove-project name="kernel/qcom"/>
+  <remove-project name="kernel_platform/prebuilts/rust"/>
+  <remove-project name="abl/tianocore/edk2"/>
+  <remove-project name="platform/vendor/qcom-opensource/devicetree"/>
+
+  <project remote="nezha" name="android_kernel_xiaomi_nezha" path="kernel_platform/common" revision="main" clone-depth="1">
+    <linkfile src="." dest="kernel_platform/.source_date_epoch_dir"/>
+    <linkfile src="techpack/soc" dest="kernel_platform/soc-repo"/>
+    <linkfile src="techpack/audio" dest="kernel_platform/vendor/qcom/opensource/audio-kernel"/>
+    <linkfile src="techpack/bt" dest="kernel_platform/vendor/qcom/opensource/bt-kernel"/>
+    <linkfile src="techpack/camera" dest="kernel_platform/vendor/qcom/opensource/camera-kernel"/>
+    <linkfile src="techpack/data" dest="kernel_platform/vendor/qcom/opensource/data-kernel"/>
+    <linkfile src="techpack/dataipa" dest="kernel_platform/vendor/qcom/opensource/dataipa"/>
+    <linkfile src="techpack/datarmnet" dest="kernel_platform/vendor/qcom/opensource/datarmnet"/>
+    <linkfile src="techpack/datarmnet-ext" dest="kernel_platform/vendor/qcom/opensource/datarmnet-ext"/>
+    <linkfile src="techpack/display" dest="kernel_platform/vendor/qcom/opensource/display-drivers"/>
+    <linkfile src="techpack/dsp" dest="kernel_platform/vendor/qcom/opensource/dsp-kernel"/>
+    <linkfile src="techpack/eva" dest="kernel_platform/vendor/qcom/opensource/eva-kernel"/>
+    <linkfile src="techpack/graphics" dest="kernel_platform/vendor/qcom/opensource/graphics-kernel"/>
+    <linkfile src="techpack/mm" dest="kernel_platform/vendor/qcom/opensource/mm-drivers"/>
+    <linkfile src="techpack/mmrm" dest="kernel_platform/vendor/qcom/opensource/mmrm-driver"/>
+    <linkfile src="techpack/securemsm" dest="kernel_platform/vendor/qcom/opensource/securemsm-kernel"/>
+    <linkfile src="techpack/spu" dest="kernel_platform/vendor/qcom/opensource/spu-kernel"/>
+    <linkfile src="techpack/synx" dest="kernel_platform/vendor/qcom/opensource/synx-kernel"/>
+    <linkfile src="techpack/touch" dest="kernel_platform/vendor/qcom/opensource/touch-drivers"/>
+    <linkfile src="techpack/video" dest="kernel_platform/vendor/qcom/opensource/video-driver"/>
+    <linkfile src="techpack/wlan" dest="kernel_platform/vendor/qcom/opensource/wlan"/>
+    <linkfile src="techpack/nfc-nxp" dest="kernel_platform/vendor/nxp/opensource/driver"/>
+    <linkfile src="techpack/nfc-st" dest="kernel_platform/vendor/st/opensource/driver"/>
+    <linkfile src="techpack/xiaomi-touch" dest="kernel_platform/vendor/xiaomi/opensource/touch-driver"/>
+    <linkfile src="techpack/soc/bazel.WORKSPACE" dest="kernel_platform/WORKSPACE"/>
+    <linkfile src="techpack/soc/build_with_bazel.py" dest="kernel_platform/build_with_bazel.py"/>
+    <linkfile src="techpack/soc/device.bazelrc" dest="kernel_platform/device.bazelrc"/>
+    <linkfile src="techpack/soc/qcom_build_extensions" dest="kernel_platform/build/qcom_build_extensions"/>
+    <linkfile src="techpack/soc/kleaf-scripts/msm_kernel_extensions.bzl" dest="kernel_platform/build/msm_kernel_extensions.bzl"/>
+  </project>
+  <project remote="aosp" name="platform/prebuilts/rust" path="kernel_platform/prebuilts/rust" revision="5c78b1e636b2bf68d46a6980437590fddca64147" upstream="refs/heads/main-kernel-2025" clone-depth="1"/>
+  <project remote="clo-la" name="abl/tianocore/edk2" path="kernel_platform/bootable/bootloader/edk2" revision="f8bee31ab0441864a3fa38700e5d6ca0c9d39efc" upstream="refs/heads/uefi.lnx.6.0.r49-rel">
+    <linkfile src="abl_extensions.bzl" dest="kernel_platform/build/abl_extensions.bzl"/>
+  </project>
+  <project remote="clo-la" name="platform/vendor/qcom-opensource/devicetree" path="kernel_platform/qcom/opensource/devicetree" revision="da5a6120f1c79c842f55083745c93516f3350d8d" upstream="refs/heads/kernel.lnx.6.12.r67-rel"/>
+</manifest>

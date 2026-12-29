@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_WMARK
+	tristate "Extra free memory for kswapd watermarks"
+	help
+	  Raises the low zone watermarks by extra_free_kbytes, set through
+	  /sys/kernel/mi_wmark/extra_free_kbytes.

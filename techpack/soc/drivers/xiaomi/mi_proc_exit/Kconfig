@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_PROC_EXIT
+	tristate "Priority raise for exiting tasks that release memory"
+	depends on ANDROID_VENDOR_HOOKS
+	help
+	  Raises a task with a positive nice value to nice 0 when it releases its
+	  mm while its process exits, so the memory is freed sooner. The parameter
+	  debug logs every change.

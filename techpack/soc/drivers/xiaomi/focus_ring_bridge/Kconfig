@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_FOCUS_RING_BRIDGE
+	tristate "Camera focus ring input"
+	depends on OF && INPUT
+	help
+	  Reports the camera focus ring, decoded by the ADSP and signalled
+	  through interrupts, as REL_WHEEL events on an input device.

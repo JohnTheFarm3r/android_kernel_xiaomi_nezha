@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config SC8581_CHARGER_PUMP
+	tristate "Southchip SC8581/SC8585 charge pump"
+	depends on I2C
+	help
+	  Southchip SC8581/SC8585 charge pump driver for the mca charging
+	  framework.

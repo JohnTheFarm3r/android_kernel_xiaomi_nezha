@@ -1,0 +1,7 @@
+config SC96281_CHARGER
+	tristate "Southchip SC96281 wireless charging receiver"
+	depends on I2C
+	select REGMAP_I2C
+	help
+	  Driver for the Southchip SC96281 wireless charging receiver used
+	  with the Xiaomi charging stack.

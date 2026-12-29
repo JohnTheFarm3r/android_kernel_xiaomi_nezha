@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_ICMP_FILTER
+	tristate "Report ICMP destination unreachable packets on Wi-Fi"
+	depends on NETFILTER && INET
+	help
+	  Generic netlink family icmp_unreach. Reports ICMP destination
+	  unreachable packets sent on wlan0 and wlan1 to a subscribed client.

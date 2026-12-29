@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_UNFAIRMEM
+	tristate "Allocation watermark adjustment for scene threads"
+	depends on ANDROID_VENDOR_HOOKS && PROC_FS
+	help
+	  Raises the page allocation watermark by one eighth for all tasks,
+	  and lowers it and skips slab shrinking for the threads listed in
+	  /proc/mi_mem_engine/scene_tid while a boost scene is set.

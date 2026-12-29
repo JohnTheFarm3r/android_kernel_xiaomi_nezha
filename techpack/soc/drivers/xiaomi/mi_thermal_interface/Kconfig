@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_THERMAL_INTERFACE
+	tristate "Thermal control interface for the thermal daemon"
+	depends on QCOM_PANEL_EVENT_NOTIFIER
+	help
+	  Creates /sys/class/thermal/thermal_message and power_save. The
+	  thermal daemon caps CPU frequencies through cpu_limits, reads the
+	  screen and USB state and passes the board temperature and the
+	  charging scene to the charging stack.

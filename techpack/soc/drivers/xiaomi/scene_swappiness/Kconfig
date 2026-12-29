@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_SCENE_SWAPPINESS
+	tristate "Reclaim swappiness by task and memory state"
+	depends on ANDROID_VENDOR_HOOKS && PROC_FS && SWAP
+	help
+	  Sets the reclaim swappiness per caller: high for kswapd, zero for
+	  foreground direct reclaim while enough inactive file pages are left,
+	  and zero when free swap is below a threshold. Tunable through
+	  /proc/mi_mem_swappiness/swappiness_para.

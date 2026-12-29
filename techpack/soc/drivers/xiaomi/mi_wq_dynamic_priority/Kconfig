@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_WQ_DYNAMIC_PRIORITY
+	tristate "Real-time workers for block and dm-verity workqueues"
+	depends on ANDROID_VENDOR_HOOKS && KPROBES && PROC_FS
+	help
+	  Gives the kverityd, loop and mikblockd workqueues SCHED_FIFO workers
+	  and runs undelayed block queue work from real-time tasks on
+	  mikblockd. /proc/mikblockd_enable turns the block part on and off.

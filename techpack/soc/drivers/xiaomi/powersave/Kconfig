@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_POWERSAVE
+	tristate "CPU frequency ceilings set from userspace"
+	depends on CPU_FREQ
+	help
+	  Adds one frequency QoS maximum request per CPU. /sys/powersave/limit_buf
+	  takes "cpu<N> <percent>" pairs that lower the ceiling of each CPU,
+	  /sys/powersave/boost set to 1 lifts all ceilings until it is set to 0.

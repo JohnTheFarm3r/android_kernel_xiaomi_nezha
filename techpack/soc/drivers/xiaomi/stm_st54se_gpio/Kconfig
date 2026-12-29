@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_ST54SE_GPIO
+	tristate "ST54 secure element reset GPIO"
+	depends on OF && GPIOLIB
+	help
+	  Exposes the nRESET line of the ST54 embedded secure element through
+	  /dev/st54spi_gpio for the StrongBox and eSE services.

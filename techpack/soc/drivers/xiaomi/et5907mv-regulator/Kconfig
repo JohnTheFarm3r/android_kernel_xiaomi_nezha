@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config ET5907MV_REGULATOR
+	tristate "ETEK ET5907MV LDO regulator"
+	depends on I2C && REGULATOR
+	select REGMAP_I2C
+	help
+	  Driver for the ET5907MV seven channel LDO that powers the satellite
+	  modem. Creates /sys/class/satellite_ldo/et5907mv<n>.

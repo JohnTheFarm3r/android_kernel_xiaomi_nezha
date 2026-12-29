@@ -1,0 +1,7 @@
+config MITEE
+	tristate "Xiaomi MiTEE secure VM driver"
+	depends on GH_MSGQ && GH_RM_DRV && QCOM_SCM && QCOM_SECURE_BUFFER
+	help
+	  TEE driver for the secure VM of Xiaomi devices. It talks to the VM
+	  through a Gunyah message queue and provides the devices for the
+	  supplicant, the clients and the trusted UI.

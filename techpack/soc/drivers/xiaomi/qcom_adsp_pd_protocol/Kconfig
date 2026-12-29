@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config QCOM_ADSP_PD_PROTOCOL
+	tristate "USB PD protocol over ADSP glink for mca"
+	help
+	  USB PD protocol ops for the mca PD class. The PD policy engine
+	  runs on the ADSP.

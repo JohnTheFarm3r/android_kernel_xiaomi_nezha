@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_MEMPOOL
+	tristate "Page pools for core processes"
+	help
+	  Keeps pools of order 0, 1, 4 and 5 pages for whitelisted system
+	  processes and for allocations that would otherwise fail. Controlled
+	  through /sys/kernel/mi_mempool.

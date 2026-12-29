@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config HL7603_REGULATOR
+	tristate "HL7603 DC-DC regulator for the satellite modem"
+	depends on I2C && REGULATOR
+	select REGMAP_I2C
+	help
+	  Driver for the HL7603 boost converter that powers the satellite
+	  modem. Creates /sys/class/satellite_tt_ldo/hl7603<n>.

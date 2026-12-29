@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config GPIO_TIANTONG_DXS702
+	tristate "Tiantong satellite modem GPIO and power control"
+	depends on OF && GPIOLIB && REGULATOR
+	help
+	  Power sequencing, reset, sleep handshake and SIM routing for the
+	  Tiantong satellite modem. Creates /dev/ntn_chip.

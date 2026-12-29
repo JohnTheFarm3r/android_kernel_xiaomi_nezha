@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config HL7603_BOOST_BYPASS
+	tristate "HL7603/HL7606 display boost bypass"
+	depends on I2C
+	help
+	  Configures the HL7603/HL7606 boost converter and switches its output
+	  threshold with the panel HBM state reported by the mca event chain.

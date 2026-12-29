@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_RECLAIM
+	tristate "Memory reclaim tuning and page pools"
+	help
+	  Keeps pools of free pages for foreground allocations, raises the
+	  watermarks for background allocations and tunes the reclaim scan
+	  type. Controlled through /sys/kernel/mi_reclaim.

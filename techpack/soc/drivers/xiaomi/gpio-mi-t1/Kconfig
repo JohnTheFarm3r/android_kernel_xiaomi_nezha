@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_T1_GPIO
+	tristate "T1 modem chip GPIO control"
+	depends on OF && GPIOLIB && PROC_FS && QCOM_RPROC_COMMON
+	help
+	  Drives the T1 chip GPIO lines through /proc/modem_t1_gpio_ctrl and
+	  sequences the T2 VCTRL2 line around modem subsystem restarts.

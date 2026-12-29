@@ -1,0 +1,32 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load(":touch_modules.bzl", "define_touch_modules")
+
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+    name = "xiaomi_touch_headers",
+    hdrs = glob(["xiaomi/*.h"]),
+    includes = ["xiaomi"],
+)
+
+ddk_headers(
+    name = "synaptics_tcm2_headers",
+    hdrs = glob([
+        "p2/*.h",
+        "p2/qts/*.h",
+        "p2/tcm/*.h",
+    ]),
+    includes = [
+        "p2",
+        "p2/qts",
+        "p2/tcm",
+    ],
+)
+
+[define_touch_modules(
+    target = "canoe",
+    variant = v,
+) for v in [
+    "consolidate",
+    "perf",
+]]

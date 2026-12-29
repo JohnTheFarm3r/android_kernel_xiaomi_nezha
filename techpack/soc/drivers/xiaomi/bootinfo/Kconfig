@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MI_BOOTINFO
+	tristate "Power-up and power-off reasons in /sys/bootinfo"
+	help
+	  Decodes the PMIC power-on and power-off reason registers that the
+	  bootloader passes as the pureason and pdreason parameters, and shows
+	  them in /sys/bootinfo as names and as raw values.
