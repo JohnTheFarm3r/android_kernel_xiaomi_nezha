@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config PERF_LIMIT
+	tristate "Frequency limits for the CPU clusters and the GPU"
+	depends on CPU_FREQ && PM_OPP
+	help
+	  Adds one frequency QoS minimum and maximum request per cpufreq policy
+	  and one maximum request for the GPU, set through /sys/kernel/perf_limit.
+	  The requests are separate from the ones behind scaling_min_freq,
+	  scaling_max_freq and the GPU nodes, so other writers cannot lift them.

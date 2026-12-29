@@ -42,6 +42,7 @@ load(":drivers/xiaomi/bq27z561/modules.bzl", register_bq27z561 = "register_modul
 load(":drivers/xiaomi/sc96281/modules.bzl", register_sc96281 = "register_modules")
 load(":drivers/xiaomi/mitee/modules.bzl", register_mitee = "register_modules")
 load(":drivers/xiaomi/mi-power/modules.bzl", register_mi_power = "register_modules")
+load(":drivers/xiaomi/perf_limit/modules.bzl", register_perf_limit = "register_modules")
 
 def register_modules(registry):
     register_fault_report(registry)
@@ -87,3 +88,4 @@ def register_modules(registry):
     register_sc96281(registry)
     register_mitee(registry)
     register_mi_power(registry)
+    register_perf_limit(registry)

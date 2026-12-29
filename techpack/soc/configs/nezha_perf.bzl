@@ -64,6 +64,7 @@ nezha_perf_config = {
     "CONFIG_MI_NTSYNC": "m",
     "CONFIG_MI_POWER": "m",
     "CONFIG_MI_POWERSAVE": "m",
+    "CONFIG_PERF_LIMIT": "m",
     "CONFIG_MI_PROC_EXIT": "m",
     "CONFIG_MI_DYNAMIC_READAHEAD": "m",
     "CONFIG_MI_BOOTINFO": "m",
