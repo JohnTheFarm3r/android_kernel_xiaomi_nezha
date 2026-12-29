@@ -63,6 +63,10 @@ acceleration), or no device on this phone binds to them.
   is done.
 - The camera drivers wait for the request manager device before they bind.
 - DisplayPort uses Qualcomm's altmode handling, without Xiaomi's retry loop and EDID reconnect.
+- `perf_limit` is new: it limits the lowest and highest CPU frequency of each cluster and the highest GPU frequency,
+  set in `/sys/kernel/perf_limit`.
+- `mca_strategy_buckchg` takes up to 3 A at 5 V from a PPS charger while the charge limit holds charging, so the charger
+  can power the phone alone.
 
 ## Build
 
