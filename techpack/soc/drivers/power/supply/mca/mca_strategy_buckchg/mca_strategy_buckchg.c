@@ -61,6 +61,7 @@
 #define PPS_100W_MAX_ICL		2500
 /* with charging held by the SOC limit the adapter alone powers the phone */
 #define PPS_100W_HOLD_ICL		3000
+#define PD_9V_HOLD_ICL			2000
 #define PPS_100W_DEF_ICL		1500
 #define DCP_BOOST_ICL			1900
 #define PTF_ICL				1000
@@ -1237,7 +1238,6 @@ static void strategy_buckchg_process_soc_limit_change(int limit, struct strategy
 	info->soc_limit_hold = !!limit;
 	if (limit) {
 		mca_vote(info->chg_enable_votable, "soc_limit", true, 0);
-		mca_vote(info->input_voltage_votable, "soc_limit", true, 0);
 		mca_log_info("SOC limit triggered, stopping charge\n");
 		mca_vote(info->charge_limit_votable, "csd_pulse", false, 0);
 		if (info->online)
@@ -1246,7 +1246,6 @@ static void strategy_buckchg_process_soc_limit_change(int limit, struct strategy
 	}
 
 	mca_vote(info->chg_enable_votable, "soc_limit", false, 1);
-	mca_vote(info->input_voltage_votable, "soc_limit", false, 0);
 	mca_log_info("SOC limit released, starting charge\n");
 	if (info->online)
 		mod_delayed_work(system_wq, &info->monitor_work, 0);
@@ -1740,7 +1739,7 @@ static void strategy_buckchg_select_charg_para(struct strategy_buckchg *info)
 {
 	int type = info->chg_type;
 	int target = info->target_volt;
-	int icl, ichg, idx, curr, pps_max;
+	int icl, ichg, idx, curr, pps_max, pd_max;
 	bool changed = false;
 
 	/* a QC adapter left at 5 V is treated as a DCP */
@@ -1803,7 +1802,10 @@ static void strategy_buckchg_select_charg_para(struct strategy_buckchg *info)
 				return;
 			ichg = info->chg_pd;
 			curr = info->pwr_cap.pdo[idx].max_curr;
-			icl = min_t(u32, info->in_pd, curr);
+			pd_max = info->in_pd;
+			if (info->soc_limit_hold && target == VOLT_9V)
+				pd_max = PD_9V_HOLD_ICL;
+			icl = min(pd_max, curr);
 			if (!curr) {
 				mca_log_info("pdo broadcast abnormal %d\n", idx);
 				icl = info->in_pd;
