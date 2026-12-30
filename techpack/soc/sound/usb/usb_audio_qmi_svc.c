@@ -1696,8 +1696,6 @@ static void handle_uaudio_stream_req(struct qmi_handle *handle,
 
 response:
 	if (!req_msg->enable && ret != -EINVAL && ret != -ENODEV) {
-		bool do_event_ring_cleanup = false;
-
 		if (!chip) {
 			uaudio_err("chip is NULL, skipping cleanup\n");
 			goto err;
@@ -1712,8 +1710,8 @@ response:
 					info->intf_num, pcm_card_num);
 		}
 		if (atomic_dec_and_test(&uadev[pcm_card_num].in_use)) {
+			uaudio_event_ring_cleanup_free(pcm_card_num);
 			uaudio_dev_release(&uadev[pcm_card_num]);
-			do_event_ring_cleanup = true;
 		}
 		mutex_unlock(&chip->mutex);
 	}
